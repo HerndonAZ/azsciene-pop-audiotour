@@ -9,14 +9,14 @@ if(!title) {
   return <div>loading...</div>
 }
 
-const files: any = await getAllFiles()
+const files = await getAllFiles()
 
 if(!files) {  
   return <div>loading...</div>
 }
 
 if(title && files && files.length > 0) {
-  const file = files.find((file: any) => file.name === title)
+  const file = files.find((file: {name: string}) => file.name === title)
     console.log(file, "NAME!!!!!!")
 
   return (

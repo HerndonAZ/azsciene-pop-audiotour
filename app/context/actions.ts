@@ -55,7 +55,7 @@ export const handlePlayWithTracking = (
   setPlayTime(0); // Reset play time when the song starts playing
 };
 
-export const usePlaybackTime = (audioRef: any) => {
+export const usePlaybackTime = (audioRef: React.RefObject<HTMLAudioElement>) => {
   useEffect(() => {
     const musicPlayer = audioRef.current;
 
@@ -172,10 +172,10 @@ export function formatTime(time: number): string {
 }
 
 export const useInterval = (
-  audioRef: any,
+  audioRef: React.RefObject<HTMLAudioElement>,
   setCurrentTime: (currentTime: number) => void,
   isPlaying: boolean,
-  increasePlayTime: any,
+  increasePlayTime: () => void,
   playTime: number,
   playThreshold: number,
 ) => {
@@ -241,11 +241,14 @@ export const handleLoadedData = (
   setDuration(audioRef.current?.duration || 0);
 };
 
-export const handleSeekChange = (event: any, audioRef: any) => {
-  audioRef.current!.currentTime = Number(event?.target?.value);
+export const handleSeekChange = (
+  event: React.ChangeEvent<HTMLInputElement>,
+  audioRef: React.RefObject<HTMLAudioElement>
+) => {
+  audioRef.current!.currentTime = Number(event.target.value);
 };
 
-export const formWaveSurferOptions = (ref: any) => ({
+export const formWaveSurferOptions = (ref: React.RefObject<HTMLAudioElement>) => ({
   container: ref,
   waveColor: "#eee",
   progressColor: 'blue',

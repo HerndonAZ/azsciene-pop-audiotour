@@ -3,7 +3,7 @@ import { useEffect } from "react";
 
 export function useHandleOutsideClick(
   isOpen: boolean,
-  setIsOpen: any,
+  setIsOpen: (v: boolean) => void,
   id: string,
 ) {
   useEffect(() => {

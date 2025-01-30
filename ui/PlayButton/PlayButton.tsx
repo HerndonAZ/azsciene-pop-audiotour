@@ -3,7 +3,7 @@ import { musicFileUrl  } from "@/lib/constants";
 import { useSubportPlayer } from "@/app/context";
 import { FaPlayCircle, FaStopCircle } from "react-icons/fa";
 
-function PlayButton({ file }: any) {
+function PlayButton({ file }: { file: { name: string } }) {
   const {
     play,
     isPlaying,
@@ -21,7 +21,7 @@ function PlayButton({ file }: any) {
     // id: song.id,
     // play_count: song.play_count,
   };
-  const imageFile = file.name
+ // const imageFile = file.name
   const audioPath = file.name
 
   const newImageUrl = "#"
@@ -42,7 +42,7 @@ function PlayButton({ file }: any) {
 
   // console.log(audioPath, "audioPath");
   //console.log(newAudioUrl)
-  const handlePlay = async (event: any) => {
+  const handlePlay = async (event: React.MouseEvent<HTMLDivElement>) => {
     event.stopPropagation(); // Stop click from propagating to the Link
     event.preventDefault(); // Prevent default link behavior
 
@@ -76,7 +76,7 @@ function PlayButton({ file }: any) {
         </div>
       ) : (
         <div
-          onClick={(e: any) => handlePlay(e)}
+          onClick={(e: React.MouseEvent<HTMLDivElement>) => handlePlay(e)}
           className="hover:scale-110 duration-300 ease-in-out transform "
         >
           <FaPlayCircle

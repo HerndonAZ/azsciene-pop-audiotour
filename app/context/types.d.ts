@@ -3,26 +3,26 @@ interface SongMetaData {
   }
   
   interface PlayerStore {
-    currentTime: number;
-    playTime: number;
-    position: number;
-    duration: number;
-    isPlaying: boolean;
+    currentTime?: number;
+    playTime?: number;
+    position?: number;
+    duration?: number;
+    isPlaying?: boolean;
     audio: HTMLAudioElement | null | undefined;
     volume: number;
     isMuted: boolean;
     prevVolume: number;
     audioUrl?: string | null | undefined;
     imageUrl: string | null;
-    metaData: any;
+    metaData?: string[] | null;
     ids: string[];
     activeId?: string;
     playThreshold: number;
     setId: (id: string) => void;
     setIds: (ids: string[]) => void;
     reset: () => void;
-    setPlayTime: any;
-    increasePlayTime: any;
+    setPlayTime: (playTime: number) => void;
+    increasePlayTime: () => void;
     setSongImage: (imageUrl: string | null) => void;
     setCurrentTime: (currentTime: number) => void;
     setPosition: (position: number) => void;
@@ -33,7 +33,7 @@ interface SongMetaData {
     setIsMuted: (isMuted: boolean) => void;
     setPrevVolume: (prevVolume: number) => void;
     setAudioUrl: (audioUrl: string | null | undefined) => void;
-    setMetaData: (metaData: any[] | null) => void;
+    setMetaData: (metaData: string[] | null) => void;
     audioInstance: HTMLAudioElement | null;
     setAudioInstance: (audio: HTMLAudioElement | null) => void;
   

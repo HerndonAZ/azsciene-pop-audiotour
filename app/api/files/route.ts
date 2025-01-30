@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { BlobServiceClient } from "@azure/storage-blob";
 import { blobServiceClient } from "@/lib/providers/azure/server-client";
+import { BlobItem } from "@azure/storage-blob";
 export const dynamic = 'force-dynamic'
 
 // Load environment variables
@@ -16,16 +16,14 @@ export async function GET() {
 
     // Get container client
     const containerClient = blobServiceClient.getContainerClient(AZURE_STORAGE_CONTAINER);
-
-    let blobsList: any[] = [];
+    const blobsList: BlobItem[] = [];
     for await (const blob of containerClient.listBlobsFlat()) {
       blobsList.push(blob);
     }
 
-
-    for await (const blob of containerClient.listBlobsFlat()) {
-      console.log(blob.metadata);
-    }
+    // for await (const blob of containerClient.listBlobsFlat()) {
+    //   console.log(blob.metadata);
+    // }
     return NextResponse.json({ files: blobsList }, { status: 200 });
   } catch (error) {
     console.error("Error fetching Azure Storage blobs:", error);

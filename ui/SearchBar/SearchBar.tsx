@@ -10,14 +10,14 @@ function SearchBar() {
 
 
   const { data: files } = useQuery({
-    queryKey: ["songs"],
+    queryKey: ["files"],
     queryFn: () => getAllFiles(),
   });
 
   const [searchTerm, setSearchTerm] = useState<string>("");
   const [searchResults, setSearchResults] = useState<any>({
   //  artists: [],
-    songs: [],
+    files: [],
     //drops: []
   });
   const [isOpen, setIsOpen] = useState(false);
@@ -27,7 +27,7 @@ function SearchBar() {
     if (searchTerm?.length >= 2 && searchInputRef?.current) {
       search();
     } else {
-      setSearchResults({ artists: [], songs: [] });
+      setSearchResults({ files: [] });
       setIsOpen((prevState) => !prevState);
     }
   }, [searchTerm, isInputFocused]);
@@ -46,11 +46,11 @@ function SearchBar() {
     //   },
     // );
 
-    // Filter songs based on artist_name and genres
-    const songResults = files?.filter(
-      (song: { artist_name: string; genres: any[] }) => {
-        const artistName = song.artist_name.toLowerCase();
-        const genres = song.genres.map((genre) => genre.toLowerCase());
+    // Filter files based on artist_name and genres
+    const fileResults = files?.filter(
+      (file: { artist_name: string; genres: any[] }) => {
+        const artistName = file.artist_name.toLowerCase();
+        const genres = file.genres.map((genre) => genre.toLowerCase());
         const searchTermLower = searchTerm.toLowerCase();
         return (
           artistName.includes(searchTermLower) ||
@@ -59,7 +59,7 @@ function SearchBar() {
       },
     );
 
-    setSearchResults({  songs: songResults });
+    setSearchResults({  files: fileResults });
     setIsOpen(true); // Open the search results dropdown
   };
   const handleInputFocus = () => {
@@ -138,36 +138,36 @@ function SearchBar() {
             </div>
           )}
 
-          {searchResults?.songs?.length > 0 && (
+          {searchResults?.files?.length > 0 && (
             <div className="mt-4">
               <div className="p-1 pl-4 bg-zinc-100 dark:bg-black">
-                <h1 className="text-sm font-bold">Songs</h1>
+                <h1 className="text-sm font-bold">files</h1>
               </div>
-              {searchResults.songs.map((song: any) => {
-                const imageUrl = `/song_covers/${song.cover_art_url!}`.trim();
-                const href = "";
+              {searchResults.files.map((file: any) => {
+             //   const imageUrl = `/song_covers/${song.cover_art_url!}`.trim();
+            //    const href = "";
                 return (
                   <div
-                    onClick={() => handleLink(`/song/${song.id}`)}
-                    key={song.id}
+                 //   onClick={() => handleLink(`/file/${file.id}`)}
+                    key={file.id}
                     className="flex items-center p-2 border-b border-zinc-300 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800  cursor-pointer"
                   >
-                    <Image
+                    {/* <Image
                       width={100}
                       height={100}
                       src={imageUrl}
-                      alt={song.title}
+                      alt={file.title}
                       className="w-8 h-8 rounded-full mr-2 aspect-square object-cover"
-                    />
+                    /> */}
                     <div>
                       <p className="text-black dark:text-white font-medium text-sm">
-                        {song.title} -{" "}
+                        {file.title} -{" "}
                         <span className="text-[10px] text-zinc-700 dark:text-zinc-300">
-                          {song.artist_name}
+                          {file.artist_name}
                         </span>
                       </p>
                       <div className="text-zinc-500 dark:text-zinc-400 text-sm">
-                        {song?.location}
+                        {file?.location}
                       </div>
                     </div>
                   </div>
