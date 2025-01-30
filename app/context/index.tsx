@@ -26,7 +26,7 @@ import {
   useSetupAudio,
 } from "./actions";
 // Create the player context
-export const SubportPlayerContext = createContext<any>(null);
+export const SubportPlayerContext = createContext<PlayerStore | null>(null);
 
 // Create a custom provider component
 export const SubportPlayer = ({ children }: { children: React.ReactNode }) => {
@@ -56,7 +56,7 @@ export const SubportPlayer = ({ children }: { children: React.ReactNode }) => {
     playThreshold,
     increasePlayTime,
   } = usePlayerStore();
-  const audioRef = useRef<any>(audio);
+  const audioRef = useRef<HTMLAudioElement>(audio);
 
 //   const updatePlayCount = async () => {
 //     try {
@@ -71,7 +71,7 @@ export const SubportPlayer = ({ children }: { children: React.ReactNode }) => {
 //         playTime >= playThreshold &&
 //         metaData.play_count === song.play_count
 //       ) {
-//         const { data, error }: any = await supabase.rpc("increment", {
+//         const { data, error } = await supabase.rpc("increment", {
 //           sid: metaData.id!!,
 //         });
 //         if (error) {
@@ -97,7 +97,7 @@ export const SubportPlayer = ({ children }: { children: React.ReactNode }) => {
 
   useAudio(audioUrl || null, setAudio);
   const onLoadedData = useCallback(() => {
-    // Set the duration or perform any necessary audio setup
+    // Set the duration or perform necessary audio setup
   }, []);
   useSetupAudio(
     audioRef,
@@ -136,11 +136,11 @@ export const SubportPlayer = ({ children }: { children: React.ReactNode }) => {
     handleLoadedData(audioRef, setDuration);
   }, [audioRef, setDuration]);
 
-  const seekChange = useCallback((e: any) => {
+  const seekChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     handleSeekChange(e, audioRef);
   }, [audioRef]);
 
-  const volumeChange = useCallback((e: any) => {
+  const volumeChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     handleVolumeChange(e, audioRef, setVolume);
   }, [audioRef, setVolume]);
 
@@ -181,7 +181,7 @@ export const SubportPlayer = ({ children }: { children: React.ReactNode }) => {
   );
 
   const updateMetaData = useCallback(
-    (newMetadata: any) => {
+    (newMetadata: SongMetaData) => {
       setMetaData(newMetadata);
     },
 
@@ -226,6 +226,11 @@ export const SubportPlayer = ({ children }: { children: React.ReactNode }) => {
       stop,
       mute,
       playPause,
+      setVolume, // Add this
+      setIsMuted, // Add this
+      setPrevVolume, // Add this
+  //    audioInstance, // Add this
+   //   setAudioInstance, // Add this
     }),
     [
       updateAudioUrl,
@@ -235,20 +240,39 @@ export const SubportPlayer = ({ children }: { children: React.ReactNode }) => {
       audioUrl,
       imageUrl,
       setAudioUrl,
+      audioRef,
       currentTime,
+      setCurrentTime,
       isPlaying,
+      setIsPlaying,
+      volumeChange,
       volume,
       isMuted,
-      play,
-      volumeChange,
       setMute,
-      seekChange,
+      handlePlay,
+      handlePause,
+      handleStop,
+      formatTime,
+      handleTimeUpdate,
+      handleLoadedData,
+      handleSeekChange,
+      useInterval,
+      usePlaybackTime,
+      setDuration,
+      setPosition,
       timeUpdate,
       dataLoad,
+      seekChange,
+      play,
       pause,
       stop,
       mute,
       playPause,
+      setVolume, // Add this
+      setIsMuted, // Add this
+      setPrevVolume, // Add this
+     // audioInstance, // Add this
+   //   setAudioInstance, // Add this
     ]
   );
 

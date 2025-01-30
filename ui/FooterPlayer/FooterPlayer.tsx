@@ -34,10 +34,8 @@ const FooterPlayer = () => {
     pause,
     stop,
     metaData,
-    prevVolume,
-    setVolume,
-    mute,
-  } = useSubportPlayer();
+ 
+  } : any= useSubportPlayer();
 
   const handleMute = () => {
     setMute();
@@ -138,7 +136,7 @@ const FooterPlayer = () => {
                   <input
                     readOnly
                     type="range"
-                    className=" accent-blue-700 h-2.5 rounded-full w-full bg-zinc-300 dark:bg-zinc-500 appearance-none cursor-pointer "
+                    className=" accent-[#7fcbad] h-2.5 rounded-full w-full bg-zinc-300 dark:bg-zinc-500 appearance-none cursor-pointer "
                     min="0"
                     max={
                       !audioRef?.current?.duration

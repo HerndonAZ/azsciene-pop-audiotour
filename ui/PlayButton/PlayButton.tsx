@@ -27,21 +27,7 @@ function PlayButton({ file }: { file: { name: string } }) {
   const newImageUrl = "#"
   const newAudioUrl = musicFileUrl(audioPath);
 
-  //const [mounted, setMounted] = React.useState(false);
-  //React.useEffect(() => setMounted(true), []);
-  // const { data } = useQuery({
-  //   queryKey: ["data", song.music_file_url, song.profile_id],
-  //   queryFn: async () => {
-  //     const result = await getSong(audioPath);
-  //     return result; // Return an empty object if result is undefined
-  //   },
-  //   enabled: !!song.music_file_url && !audio,
-  //    refetchOnWindowFocus: false,
-  //   refetchOnMount: false,
-  // });
 
-  // console.log(audioPath, "audioPath");
-  //console.log(newAudioUrl)
   const handlePlay = async (event: React.MouseEvent<HTMLDivElement>) => {
     event.stopPropagation(); // Stop click from propagating to the Link
     event.preventDefault(); // Prevent default link behavior
@@ -71,7 +57,7 @@ function PlayButton({ file }: { file: { name: string } }) {
         >
           <FaStopCircle
             size={48}
-            className="text-white opacity-80 cursor-pointer"
+            className="text-[#7fcbad] opacity-80 cursor-pointer"
           />
         </div>
       ) : (
@@ -81,7 +67,7 @@ function PlayButton({ file }: { file: { name: string } }) {
         >
           <FaPlayCircle
             size={48}
-            className="text-white opacity-80 cursor-pointer"
+            className="text-[#7fcbad] opacity-80 cursor-pointer"
           />
         </div>
       )}

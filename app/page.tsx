@@ -7,7 +7,7 @@ export const revalidate = 3600; // Revalidate every hour
 export const dynamic = 'force-dynamic'; // Force dynamic rendering
 
 export default async function Home() {
-  let files;
+  let files: {name: string, length: number}[] = [];
   try {
     files = await getAllFiles();
   } catch (error) {
@@ -22,7 +22,6 @@ export default async function Home() {
   if (!files || files.length === 0) {
     return (
       <div className="min-h-screen p-8 pb-20 sm:p-20 font-[family-name:var(--font-geist-sans)] max-w-7xl mx-auto">
-        <SearchBar />
         <p className="text-center">No files found</p>
       </div>
     );
@@ -34,23 +33,36 @@ export default async function Home() {
     const numB = parseInt(b.name.match(/^\d+/)?.[0] || "0", 10);
     return numA - numB;
   });
-
+//console.log(sortedFiles[0])
   return (
     <div className="min-h-screen p-8 pb-20 sm:p-20 font-[family-name:var(--font-geist-sans)] max-w-7xl mx-auto">
-      <h2 className="text-lg font-semibold text-center mb-8 hidden">Azure Storage Files</h2>
-      <SearchBar />
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-9">
+      <h2 className="text-3xl font-semibold text-center mb-8">Audioguías: <i>Poder Del Veneno</i></h2>
+      {/* <SearchBar files={files}/> */}
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-9 place-items-center">
         {sortedFiles.map((file: {name: string}, index: number) => (
-          <Link href={`/file/${encodeURIComponent(file.name)}`} key={file.name}>
-            <div className="flex flex-col items-center justify-center min-w-40 min-h-40 aspect-square bg-gray-200 dark:bg-gray-800 rounded-lg shadow-lg p-4 relative">
-              <p className="text-xs text-center truncate w-full">{file.name.trim()}</p>
-              <div className="absolute right-4 bottom-4">
-                <div className="isolate">
-                  <PlayButton file={file} />
-                </div>
-              </div>
-            </div>
-          </Link>
+          // <Link href={`/file/${encodeURIComponent(file.name)}`}
+          //  key={file.name}>
+          <div
+          key={index}
+          className="flex flex-col items-center justify-between w-48 h-48 aspect-square bg-gray-950 rounded-xl shadow-xl p-4 relative border border-gray-800"
+        >
+          {/* Decorative Header */}
+          <div className="absolute top-3 left-3 text-xs text-gray-300 uppercase tracking-wider">
+            Poder Del Veneno
+          </div>
+        
+          {/* Audio Title */}
+          <p className="text-lg font-medium text-left text-gray-100 pl-2 line-clamp-2 absolute top-12">
+            {file.name.trim()}
+          </p>
+        
+          {/* Play Button */}
+          <div className="absolute right-4 bottom-4">
+            <PlayButton file={file} />
+          </div>
+        </div>
+        
+          // </Link>
         ))}
       </div>
     </div>
