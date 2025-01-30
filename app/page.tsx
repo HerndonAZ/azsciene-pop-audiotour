@@ -55,7 +55,7 @@ export default async function Home() {
           //  key={file.name}>
           <div
           key={index}
-          className="flex flex-col items-center justify-between max-w-1/2 md:w-48 h-48 aspect-square w-full bg-gray-950 rounded-xl shadow-xl p-4 relative border border-gray-800"
+          className="flex flex-col items-center justify-between max-w-1/2  aspect-square w-full bg-gray-950 rounded-xl shadow-xl p-4 relative border border-gray-800"
         >
           {/* Decorative Header */}
           <div className="absolute top-3 left-3 text-xs text-[#e7f1cd] uppercase tracking-wider">
