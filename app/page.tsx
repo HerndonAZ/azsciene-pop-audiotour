@@ -1,6 +1,7 @@
 import { getAllFiles } from "@/db/functions";
 import PlayButton from "@/ui/PlayButton";
 import SearchBar from "@/ui/SearchBar";
+import Image from "next/image";
 import Link from "next/link";
 
 export const revalidate = 3600; // Revalidate every hour
@@ -36,8 +37,18 @@ export default async function Home() {
 //console.log(sortedFiles[0])
   return (
     <div className="min-h-screen p-8 pb-20 sm:p-20 font-[family-name:var(--font-geist-sans)] max-w-7xl mx-auto">
-      <h2 className="text-3xl font-semibold text-center mb-8">Audioguías: <i>Poder Del Veneno</i></h2>
-      {/* <SearchBar files={files}/> */}
+      <Image
+      className="mx-auto"
+      width={300}
+      height={100}
+      src={'/poderdelvenono-logo.png'}
+      alt="poderdelvenono-logo.png"
+      />
+            <h2 className="text-xl font-semibold text-center my-8">Audioguías</h2>
+
+      <div className="p-8">
+      <SearchBar files={files}/>
+      </div>
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-9 place-items-center">
         {sortedFiles.map((file: {name: string}, index: number) => (
           // <Link href={`/file/${encodeURIComponent(file.name)}`}
