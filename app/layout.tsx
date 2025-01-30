@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Providers from "@/lib/providers";
 import FooterPlayer from "@/ui/FooterPlayer";
+import { BG15, BG35, BG79, greatVibes } from "@/styles/fonts";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +28,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-black`}
+        className={`${BG35.className} antialiased bg-black`}
       >
         <Providers>
         {children}

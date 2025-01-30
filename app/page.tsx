@@ -1,8 +1,8 @@
 import { getAllFiles } from "@/db/functions";
+import { BG79 } from "@/styles/fonts";
 import PlayButton from "@/ui/PlayButton";
 import SearchBar from "@/ui/SearchBar";
 import Image from "next/image";
-import Link from "next/link";
 
 export const revalidate = 3600; // Revalidate every hour
 export const dynamic = 'force-dynamic'; // Force dynamic rendering
@@ -44,9 +44,9 @@ export default async function Home() {
       src={'/poderdelvenono-logo.png'}
       alt="poderdelvenono-logo.png"
       />
-            <h2 className="text-xl font-semibold text-center my-8">Audioguías</h2>
+            <h2 className={`text-xl text-white font-semibold text-center uppercase my-8 ${BG79.className}`}>Audioguías</h2>
 
-      <div className="md:p-8 py-8">
+      <div className="py-8">
       <SearchBar files={files}/>
       </div>
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-9 place-items-center">
@@ -58,12 +58,12 @@ export default async function Home() {
           className="flex flex-col items-center justify-between max-w-1/2  aspect-square w-full bg-gray-950 rounded-xl shadow-xl p-4 relative border border-gray-800"
         >
           {/* Decorative Header */}
-          <div className="absolute top-3 left-3 text-xs text-[#e7f1cd] uppercase tracking-wider">
-            Poder Del Veneno
+          <div className="absolute top-3 left-3 text-base text-[#e7f1cd] uppercase tracking-wider">
+           El Poder Del Veneno
           </div>
         
           {/* Audio Title */}
-          <p className="text-lg font-medium text-left text-gray-100 pl-2 line-clamp-2 absolute top-12">
+          <p className={`text-xl font-medium text-left text-gray-100 pl-2  absolute top-12 right-6 left-0 ${BG79.className}`}>
             {file.name.trim()}
           </p>
         

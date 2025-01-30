@@ -2,17 +2,39 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: BG15Regular;
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url("/BG15Regular.otf") format("otf");
+}
+@font-face {
+  font-family: BG35Regular;
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url("/BG35Regular.otf") format("otf");
+}
+@font-face {
+  font-family: BG79Regular;
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url("/BG79Regular.otf") format("otf");
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
 }
 
-@media (prefers-color-scheme: dark) {
+/* @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
   }
-}
+} */
 
 body {
   color: var(--foreground);
