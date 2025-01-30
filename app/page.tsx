@@ -46,7 +46,7 @@ export default async function Home() {
       />
             <h2 className="text-xl font-semibold text-center my-8">Audioguías</h2>
 
-      <div className="p-8">
+      <div className="md:p-8 py-8">
       <SearchBar files={files}/>
       </div>
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-9 place-items-center">
@@ -58,7 +58,7 @@ export default async function Home() {
           className="flex flex-col items-center justify-between max-w-1/2 md:w-48 h-48 aspect-square w-full bg-gray-950 rounded-xl shadow-xl p-4 relative border border-gray-800"
         >
           {/* Decorative Header */}
-          <div className="absolute top-3 left-3 text-xs text-gray-300 uppercase tracking-wider">
+          <div className="absolute top-3 left-3 text-xs text-[#e7f1cd] uppercase tracking-wider">
             Poder Del Veneno
           </div>
         

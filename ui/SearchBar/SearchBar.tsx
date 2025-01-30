@@ -55,7 +55,7 @@ function SearchBar({files} : {files: {name: string,length: number}[]}) {
             autoComplete="off"
             type="text"
             id="default_standard"
-            className="block py-2.5 px-0 w-48 md:w-full text-sm text-zinc-950 bg-transparent border-0 border-b-2 border-zinc-300 appearance-none dark:text-white dark:border-zinc-800  focus:outline-none focus:ring-0 focus:border-[#7fcbad] peer"
+            className="block py-2.5 px-0 w-full text-sm text-zinc-950 bg-transparent border-0 border-b-2 border-zinc-300 appearance-none dark:text-white dark:border-zinc-800  focus:outline-none focus:ring-0 focus:border-[#7fcbad] peer"
             placeholder=" "
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
@@ -66,10 +66,10 @@ function SearchBar({files} : {files: {name: string,length: number}[]}) {
           />
           <label
             htmlFor="default_standard"
-            className="absolute text-xs font-work-sans md:text-sm text-zinc-500 dark:text-zinc-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-[#7fcbad] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
+            className="absolute text-xs font-work-sans md:text-sm text-zinc-500 dark:text-zinc-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-[#e7f1cd] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
           >
-            Search Sounds
-          </label>
+Buscar Las Guías
+</label>
         </div>
       </form>
 
