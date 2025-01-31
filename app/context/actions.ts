@@ -1,6 +1,7 @@
 import { produce } from "immer";
 import { useEffect } from "react";
 import { create } from "zustand";
+import { PlayerStore } from "./types";
 export const usePlayerStore = create<PlayerStore>((set) => ({
   audioInstance: null,
   setAudioInstance: (audio) => set({ audioInstance: audio }),
