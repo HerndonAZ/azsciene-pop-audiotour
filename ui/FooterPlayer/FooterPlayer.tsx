@@ -22,6 +22,7 @@ const FooterPlayer = () => {
     play,
     pause,
     stop,
+    metaData,
  
   } : any = useSubportPlayer();
 
@@ -49,18 +50,18 @@ const FooterPlayer = () => {
                 <source src={audioUrl} type="audio/x-m4a" />
                 Your browser does not support the audio element.
               </audio>
-              <div className="px-4 text-xs w-fit flex flex-col md:w-40 md:min-w-[150px] relative">
+              <div className="px-4 text-sm w-40 flex flex-col max-h-8 md:min-w-[150px] relative">
                
-                {/* <p
+               <p
                   className={`scrolling-text-div w-fit ${
-                    metaData && metaData?.artist_name?.length > 15
+                    metaData && metaData?.formalTitle?.length > 15
                       ? "scrolling-text-effect"
                       : ""
                   }`}
                 >
                   {" "}
-                  {metaData ? "" : ""}
-                </p> */}
+                  {metaData?.formalTitle}
+                </p> 
               </div>
               <div className="mx-auto w-full space-x-2 md:space-x-4 relative flex items-center text-white pr-4 ">
                
