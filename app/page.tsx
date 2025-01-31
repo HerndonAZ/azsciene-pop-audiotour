@@ -1,5 +1,5 @@
 import { getAllFiles } from "@/db/functions";
-import { BG79 } from "@/styles/fonts";
+import { BG35, BG79 } from "@/styles/fonts";
 import PlayButton from "@/ui/PlayButton";
 import SearchBar from "@/ui/SearchBar";
 import Image from "next/image";
@@ -55,8 +55,11 @@ export default async function Home() {
       src={'/poderdelvenono-logo.png'}
       alt="poderdelvenono-logo.png"
       />
-            <h2 className={`text-xl text-white font-semibold text-center uppercase my-8 ${BG79.className}`}>Audioguías</h2>
-
+            <h2 className={`text-xl text-white font-bold text-center uppercase my-8 ${BG79.className}`}>Audioguías</h2>
+<p className={`text-gray-200 max-w-5xl mx-auto text-center text-lg mb-8 font-light ${BG35.className} `}>
+  {`  Brujas malvadas, cónyuges conspiradores, gobernantes asesinos que se deshacen de sus rivales. El veneno ha capturado nuestra imaginación por años, pero en el mundo natural, tiene otra cara. Innumerables organismos utilizan el veneno en la lucha por sobrevivir y reproducirse. Además, investigaciones revelan que el veneno también puede ser un ingrediente clave en la curación. 
+  `}
+</p>
       <div className="py-8">
       <SearchBar files={files}/>
       </div>
