@@ -16,12 +16,7 @@ function PlayButton({ file }: { file: SiteFile}) {
   } = useSubportPlayer();
 
   //const { user } = useAuthProvider();
-  const newMetaData = {
-    title: file,
-    // artist_name: song.artist_name,
-    // id: song.id,
-    // play_count: song.play_count,
-  };
+  const newMetaData = file
  // const imageFile = file.name
   const audioPath = file.rawTitle
 
