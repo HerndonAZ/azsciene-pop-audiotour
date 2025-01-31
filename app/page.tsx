@@ -4,6 +4,7 @@ import SearchBar from "@/ui/SearchBar";
 import Image from "next/image";
 import filebase from "@/lib/file-base.json";
 import CardPreview from "@/ui/CardPreview/CardPreview";
+import { useSearchStore } from "@/ui/SearchBar/store";
 
 export const revalidate = 3600; // Revalidate every hour
 export const dynamic = 'force-dynamic'; // Force dynamic rendering
@@ -19,6 +20,7 @@ export interface SiteFile {
 
 export interface Files extends Array<SiteFile> {}
 export default async function Home() {
+
  // console.log(filebase, "FILEBASE")
   let files: Files = [];
   try {
