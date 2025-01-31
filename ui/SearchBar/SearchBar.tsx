@@ -1,14 +1,15 @@
 "use client";
+import { Files } from "@/app/page";
 import { useHandleOutsideClick } from "@/lib/hooks/handleOutsideClick";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-function SearchBar({files} : {files: {name: string,length: number}[]}) {
+function SearchBar({files} : {files: Files}) {
   const router = useRouter();
 
 
   const [searchTerm, setSearchTerm] = useState<string>("");
   interface SearchResults {
-    files: Array<{ name: string }>;
+    files: Files;
   }
 
   const [searchResults, setSearchResults] = useState<SearchResults>({
@@ -31,7 +32,7 @@ function SearchBar({files} : {files: {name: string,length: number}[]}) {
     // Filter files based on artist_name and genres
     
 
-    setSearchResults({  files });
+    setSearchResults({ files });
     setIsOpen(true); // Open the search results dropdown
   };
   const handleInputFocus = () => {

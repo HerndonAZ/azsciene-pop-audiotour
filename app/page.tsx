@@ -3,14 +3,26 @@ import { BG79 } from "@/styles/fonts";
 import PlayButton from "@/ui/PlayButton";
 import SearchBar from "@/ui/SearchBar";
 import Image from "next/image";
+import filebase from "@/lib/file-base.json";
 
 export const revalidate = 3600; // Revalidate every hour
 export const dynamic = 'force-dynamic'; // Force dynamic rendering
+export interface SiteFile {
+  id?: number;
+  name?: string;
+  rawTitle?: string;
+  formalTitle?: string;
+  slug?: string;
+  length?: number | null;
+  index?: number;
+}
 
+export interface Files extends Array<SiteFile> {}
 export default async function Home() {
-  let files: {name: string, length: number}[] = [];
+ // console.log(filebase, "FILEBASE")
+  let files: Files = [];
   try {
-    files = await getAllFiles();
+    files = filebase
   } catch (error) {
     console.error('Error fetching files:', error);
     return (
@@ -20,7 +32,7 @@ export default async function Home() {
     );
   }
 
-  if (!files || files.length === 0) {
+  if (!files) {
     return (
       <div className="min-h-screen p-8 pb-20 sm:p-20 font-[family-name:var(--font-geist-sans)] max-w-7xl mx-auto">
         <p className="text-center">No files found</p>
@@ -28,13 +40,12 @@ export default async function Home() {
     );
   }
 
-  // Sort files numerically based on the leading number in the filename
-  const sortedFiles = [...files].sort((a: {name: string}, b: {name: string}) => {
-    const numA = parseInt(a.name.match(/^\d+/)?.[0] || "0", 10);
-    const numB = parseInt(b.name.match(/^\d+/)?.[0] || "0", 10);
-    return numA - numB;
-  });
-//console.log(sortedFiles[0])
+  // // Sort files numerically based on the leading number in the filename
+  // const sortedFiles = [...files].sort((a: {name: string}, b: {name: string}) => {
+  //   const numA = parseInt(a.name.match(/^\d+/)?.[0] || "0", 10);
+  //   const numB = parseInt(b.name.match(/^\d+/)?.[0] || "0", 10);
+  //   return numA - numB;
+  // });
   return (
     <div className="min-h-screen p-8 pb-20 sm:p-20 font-[family-name:var(--font-geist-sans)] max-w-7xl mx-auto">
       <Image
@@ -50,7 +61,10 @@ export default async function Home() {
       <SearchBar files={files}/>
       </div>
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-9 place-items-center">
-        {sortedFiles.map((file: {name: string}, index: number) => (
+        {files.map((file: SiteFile, index) => {
+
+         // console.log(file.rawTitle, "FILE")
+          return (
           // <Link href={`/file/${encodeURIComponent(file.name)}`}
           //  key={file.name}>
           <div
@@ -64,17 +78,17 @@ export default async function Home() {
         
           {/* Audio Title */}
           <p className={`text-xl font-medium text-left text-gray-100 pl-2  absolute top-12 right-6 left-0 ${BG79.className}`}>
-            {file.name.trim()}
+            {file.formalTitle.trim()}
           </p>
         
           {/* Play Button */}
           <div className="absolute right-4 bottom-4">
-            <PlayButton file={file} />
+            <PlayButton file={file as SiteFile} />
           </div>
         </div>
         
           // </Link>
-        ))}
+        )})}
       </div>
     </div>
   );

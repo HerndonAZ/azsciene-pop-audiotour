@@ -25,6 +25,8 @@ import {
   usePlayerStore,
   useSetupAudio,
 } from "./actions";
+import { SiteFile } from "../page";
+import { PlayerStore } from "./types";
 // Create the player context
 export const SubportPlayerContext = createContext<PlayerStore | null>(null);
 
@@ -181,7 +183,7 @@ export const SubportPlayer = ({ children }: { children: React.ReactNode }) => {
   );
 
   const updateMetaData = useCallback(
-    (newMetadata: SongMetaData) => {
+    (newMetadata: SiteFile) => {
       setMetaData(newMetadata);
     },
 

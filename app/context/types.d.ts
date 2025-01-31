@@ -1,11 +1,7 @@
-interface SongMetaData {
-  id?: string;
-  title?: string;
-  artist_name?: string;
-  play_count?: number;
-}
+import { SiteFile } from "../page";
 
-interface PlayerStore {
+
+export interface PlayerStore {
   currentTime?: number;
   playTime?: number;
   position?: number;
@@ -17,7 +13,7 @@ interface PlayerStore {
   prevVolume?: number;
   audioUrl?: string | null | undefined;
   imageUrl?: string | null;
-  metaData?: SongMetaData | null;
+  metaData?: SiteFile | null;
   ids?: string[];
   activeId?: string;
   playThreshold?: number;

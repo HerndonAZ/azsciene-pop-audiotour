@@ -2,8 +2,9 @@
 import { musicFileUrl  } from "@/lib/constants";
 import { useSubportPlayer } from "@/app/context";
 import { FaPlayCircle, FaStopCircle } from "react-icons/fa";
+import { SiteFile } from "@/app/page";
 
-function PlayButton({ file }: { file: { name: string } }) {
+function PlayButton({ file }: { file: SiteFile}) {
   const {
     play,
     isPlaying,
@@ -16,13 +17,13 @@ function PlayButton({ file }: { file: { name: string } }) {
 
   //const { user } = useAuthProvider();
   const newMetaData = {
-    title: file.name,
+    title: file,
     // artist_name: song.artist_name,
     // id: song.id,
     // play_count: song.play_count,
   };
  // const imageFile = file.name
-  const audioPath = file.name
+  const audioPath = file.rawTitle
 
   const newImageUrl = "#"
   const newAudioUrl = musicFileUrl(audioPath);

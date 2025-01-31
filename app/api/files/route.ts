@@ -21,9 +21,7 @@ export async function GET() {
       blobsList.push(blob);
     }
 
-    // for await (const blob of containerClient.listBlobsFlat()) {
-    //   console.log(blob.metadata);
-    // }
+   console.log(blobsList, "BLOBS")
     return NextResponse.json({ files: blobsList }, { status: 200 });
   } catch (error) {
     console.error("Error fetching Azure Storage blobs:", error);

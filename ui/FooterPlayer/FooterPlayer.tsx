@@ -52,12 +52,12 @@ const FooterPlayer = () => {
   // });
   // console.log(imageUrl)
 
-  //console.log(metaData)
+  console.log(metaData)
 
   return (
-    <footer className="cursor-pointer sm:cursor-default font-work-sans text-xs md:text-sm">
+    <footer className="cursor-pointer sm:cursor-default font-work-sans text-xs md:text-sm text-white">
       <div
-        className={`fixed bottom-0 left-0 right-0 z-[250] border-zinc-200 dark:border-zinc-800 md:px-6 py-2.5 border-t w-full bg-white dark:bg-black ${
+        className={`fixed bottom-0 left-0 right-0 z-[250] border-zinc-800 md:px-6 py-2.5 border-t w-full bg-black ${
           audioRef && audioUrl ? "block" : "hidden"
         }`}
       >
@@ -74,11 +74,8 @@ const FooterPlayer = () => {
                 Your browser does not support the audio element.
               </audio>
               <div className="px-4 text-xs w-fit flex flex-col md:w-40 md:min-w-[150px] relative">
-                <ScrollingTruncatedText
-                  text={metaData?.title.toString()}
-                  maxLength={12}
-                />
-                <p
+               
+                {/* <p
                   className={`scrolling-text-div w-fit ${
                     metaData && metaData?.artist_name?.length > 15
                       ? "scrolling-text-effect"
@@ -87,9 +84,9 @@ const FooterPlayer = () => {
                 >
                   {" "}
                   {metaData ? "" : ""}
-                </p>
+                </p> */}
               </div>
-              <div className="mx-auto w-full space-x-2 md:space-x-4 relative flex items-center ">
+              <div className="mx-auto w-full space-x-2 md:space-x-4 relative flex items-center text-white ">
                 {!imageUrl ? (
                   <div
                     onClick={toggleDrawer}
@@ -136,7 +133,7 @@ const FooterPlayer = () => {
                   <input
                     readOnly
                     type="range"
-                    className=" accent-[#7fcbad] h-2.5 rounded-full w-full bg-zinc-300 dark:bg-zinc-500 appearance-none cursor-pointer "
+                    className=" accent-[#7fcbad] h-2.5 rounded-full w-full bg-zinc-800 appearance-none cursor-pointer "
                     min="0"
                     max={
                       !audioRef?.current?.duration
@@ -157,12 +154,12 @@ const FooterPlayer = () => {
                 <div className="sm:block hidden">
                   {isMuted ? (
                     <HiSpeakerXMark
-                      className="text-black dark:text-white text-2xl"
+                      className="text-white text-2xl"
                       onClick={handleMute}
                     />
                   ) : (
                     <HiSpeakerWave
-                      className="text-black dark:text-white text-2xl"
+                      className="text-white text-2xl"
                       onClick={handleMute}
                     />
                   )}
@@ -173,7 +170,7 @@ const FooterPlayer = () => {
                   max="100"
                   value={volume}
                   onChange={volumeChange}
-                  className="w-32 md:w-48 bg-zinc-200 accent-blue-700 rounded-md cursor-pointer dark:bg-zinc-700 hidden sm:block  "
+                  className="w-32 md:w-48  accent-[#7fcbad] rounded-md cursor-pointer bg-zinc-800 hidden sm:block  "
                 />
               </div>
             </div>
