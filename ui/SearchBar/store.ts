@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { Files } from "@/app/page"
+import { Files, SiteFile } from "@/app/page"
 
 interface SearchState {
   searchTerm: string
@@ -10,7 +10,7 @@ interface SearchState {
   setSearchResults: (results: { files: Files }) => void
   setIsOpen: (isOpen: boolean) => void
   setIsInputFocused: (isFocused: boolean) => void
-  search: (files: Files) => void
+  search: (term: string, files: Files) => void
 }
 
 export const useSearchStore = create<SearchState>((set) => ({
@@ -22,7 +22,10 @@ export const useSearchStore = create<SearchState>((set) => ({
   setSearchResults: (results) => set({ searchResults: results }),
   setIsOpen: (isOpen) => set({ isOpen }),
   setIsInputFocused: (isFocused) => set({ isInputFocused: isFocused }),
-  search: (files) => {
-    set({ searchResults: { files }, isOpen: true })
+  search: (term, files) => {
+    const filteredFiles = files.filter((file: SiteFile) =>
+      file.formalTitle.toLowerCase().includes(term.toLowerCase())
+    );
+    set({ searchResults: { files: filteredFiles }, isOpen: true });
   }
 }))

@@ -1,24 +1,13 @@
 "use client";
-import { useHandleOutsideClick } from "@/lib/hooks/handleOutsideClick";
-import { ScrollingTruncatedText, truncateText } from "@/lib/hooks/truncateText";
-//import { useAuthProvider } from "app/context/auth";
-import Image from "next/image";
-import Link from "next/link";
-import { useState } from "react";
+
 import { FaPause, FaPlay, FaStop } from "react-icons/fa";
 import { HiSpeakerWave, HiSpeakerXMark } from "react-icons/hi2";
 import { useSubportPlayer } from "@/app/context";
+//import { ScrollingTruncatedText, truncateText } from "@/lib/hooks/truncateText";
 const FooterPlayer = () => {
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  useHandleOutsideClick(isDrawerOpen, setIsDrawerOpen, "player-drawer");
-  const toggleDrawer = () => {
-    setIsDrawerOpen(!isDrawerOpen);
-  };
-
 
   const {
     audioUrl,
-    imageUrl,
     audioRef,
     isPlaying,
     volumeChange,
@@ -33,26 +22,13 @@ const FooterPlayer = () => {
     play,
     pause,
     stop,
-    metaData,
  
-  } : any= useSubportPlayer();
+  } : any = useSubportPlayer();
 
   const handleMute = () => {
     setMute();
   };
-  //  console.log(imageUrl, "IMAGE FROM FOOTER")
 
-  // const truncatedTitle = truncateText({
-  //   text: metaData?.title?.toString(),
-  //   maxLength: 12,
-  // });
-  // const truncatedArtistName = truncateText({
-  //   text: metaData?.artist_name?.toString(),
-  //   maxLength: 15,
-  // });
-  // console.log(imageUrl)
-
-  console.log(metaData)
 
   return (
     <footer className="cursor-pointer sm:cursor-default font-work-sans text-xs md:text-sm text-white">
@@ -86,26 +62,8 @@ const FooterPlayer = () => {
                   {metaData ? "" : ""}
                 </p> */}
               </div>
-              <div className="mx-auto w-full space-x-2 md:space-x-4 relative flex items-center text-white ">
-                {!imageUrl ? (
-                  <div
-                    onClick={toggleDrawer}
-                    className="max-w-[30px] h-[30px] rounded-md bg-blue-200 w-full"
-                  ></div>
-                ) : (
-                  <div></div>
-                  // <Link href={"#"}>
-                    
-                  //   {/* <Image
-                  //     src={imageUrl}
-                  //     alt="song-image"
-                  //     width={30}
-                  //     height={30}
-                  //   //  blurDataURL={"/site_images/stock/blur.png"}
-                  //     className="aspect-square object-cover rounded-md"
-                  //   /> */}
-                  // </Link>
-                )}
+              <div className="mx-auto w-full space-x-2 md:space-x-4 relative flex items-center text-white pr-4 ">
+               
                 {!isPlaying && (
                   <button
                     onClick={play}
@@ -129,7 +87,7 @@ const FooterPlayer = () => {
                   <FaStop />
                 </button>
                 <div className="block ">{formatTime(currentTime)}</div>
-                <div className="sm:w-full block ">
+                <div className="w-full block ">
                   <input
                     readOnly
                     type="range"

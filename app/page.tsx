@@ -1,10 +1,8 @@
 import { BG35, BG79 } from "@/styles/fonts";
-import PlayButton from "@/ui/PlayButton";
 import SearchBar from "@/ui/SearchBar";
 import Image from "next/image";
 import filebase from "@/lib/file-base.json";
 import CardPreview from "@/ui/CardPreview/CardPreview";
-import { useSearchStore } from "@/ui/SearchBar/store";
 
 export const revalidate = 3600; // Revalidate every hour
 export const dynamic = 'force-dynamic'; // Force dynamic rendering
@@ -26,7 +24,7 @@ export default async function Home() {
   try {
     files = filebase
   } catch (error) {
-    console.error('Error fetching files:', error);
+   // console.error('Error fetching files:', error);
     return (
       <div className="min-h-screen p-8 pb-20 sm:p-20 font-[family-name:var(--font-geist-sans)] max-w-7xl mx-auto">
         <p className="text-center">Error loading files</p>
@@ -42,12 +40,6 @@ export default async function Home() {
     );
   }
 
-  // // Sort files numerically based on the leading number in the filename
-  // const sortedFiles = [...files].sort((a: {name: string}, b: {name: string}) => {
-  //   const numA = parseInt(a.name.match(/^\d+/)?.[0] || "0", 10);
-  //   const numB = parseInt(b.name.match(/^\d+/)?.[0] || "0", 10);
-  //   return numA - numB;
-  // });
   return (
     <div className="min-h-screen p-8 pb-20 sm:p-20 font-[family-name:var(--font-geist-sans)] max-w-7xl mx-auto">
       <Image
