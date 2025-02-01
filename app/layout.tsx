@@ -18,7 +18,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <Google/>ß
+      <Google/>
       <body
         className={`${BG35.className} antialiased bg-black`}
       >
